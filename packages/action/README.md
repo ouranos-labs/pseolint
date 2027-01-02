@@ -33,15 +33,15 @@ action. Build and commit before tagging.
 ```bash
 # 1. Build the bundle (ncc, from the repo root)
 cd packages/core && bun run build
-cd ../action && bun run build:ncc
+cd ../action && bun run build
 
 # 2. Commit the rebuilt bundle
 git add packages/action/dist
 git commit -m "chore(action): rebuild bundle for <version>"
 
 # 3. Tag and push
-git tag v0.8.0
-git push origin v0.8.0
+git tag v<version>
+git push origin v<version>
 ```
 
 Then on GitHub: open `/action.yml` on the tag, use the **Draft a release**
@@ -50,9 +50,13 @@ tag. The repository must be public, and you must have accepted the Marketplace
 developer agreement.
 
 Pushing a `v*` tag also triggers `.github/workflows/action-release.yml`, which
-rebuilds and force-pushes `action.yml` + `dist/` to the `action-v1` orphan
-branch. That branch serves consumers who want a moving ref; it is not what
-Marketplace indexes.
+rebuilds `packages/action/action.yml` + `dist/` and force-moves the `action-v1`
+tag to them. That tag has no root `action.yml`, so it only resolves as
+`ouranos-labs/pseolint/packages/action@action-v1`; it is not what Marketplace
+indexes.
+
+Do not put `ouranos-labs/pseolint@v<version>` in the docs before that tag is
+pushed: workflows that copy it fail until it exists.
 
 ### Checklist
 

@@ -82,4 +82,11 @@ describe("action metadata", () => {
         "committed bundle, so it must be built and committed before tagging.",
     ).toBe(true);
   });
+
+  it("bundles its dependencies, because consumers never run an install", () => {
+    // `build` used to be plain tsc writing to the same dist/, so any repo-wide
+    // build replaced the bundle with a file that imports @pseolint/core.
+    const entry = readFileSync(resolve(pkgRoot, "dist/index.js"), "utf8");
+    expect(entry).not.toMatch(/^import .* from "@(pseolint|actions)\//m);
+  });
 });

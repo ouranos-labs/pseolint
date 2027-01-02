@@ -36,7 +36,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: '20' }
       - run: npm run build
-      - uses: ouranos-labs/pseolint@action-v1
+      - uses: ouranos-labs/pseolint/packages/action@action-v1
         with:
           source: ./out
           threshold: 40`;
