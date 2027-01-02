@@ -49,6 +49,8 @@ const config: NextConfig = {
     return [
       { source: "/dashboard/settings/tokens", destination: "/dashboard/api-keys", permanent: true },
       { source: "/dashboard/settings/ai-key", destination: "/dashboard/api-keys", permanent: true },
+      // The crawler's User-Agent links here (packages/core/src/cache.ts).
+      { source: "/bot", destination: "/abuse", permanent: true },
     ];
   },
 };
