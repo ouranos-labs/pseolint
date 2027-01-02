@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { __resetEnvCache, env } from "@/lib/env";
 
 const MINIMAL: Record<string, string> = {
@@ -56,5 +56,37 @@ describe("env()", () => {
     const a = env();
     const b = env();
     expect(a).toBe(b);
+  });
+});
+
+// robots.txt, the sitemap and other force-static routes are rendered during the
+// image build, where BETTER_AUTH_URL is unset. They shipped example.com links.
+describe("static routes built without BETTER_AUTH_URL", () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.resetModules();
+  });
+
+  async function buildWith(siteUrl: string | undefined) {
+    vi.resetModules();
+    vi.stubEnv("NEXT_PHASE", "phase-production-build");
+    vi.stubEnv("BETTER_AUTH_URL", undefined);
+    vi.stubEnv("NEXT_PUBLIC_SITE_URL", siteUrl);
+    const [{ default: robots }, { env: freshEnv }] = await Promise.all([
+      import("@/app/robots"),
+      import("@/lib/env"),
+    ]);
+    return { sitemap: robots().sitemap, base: freshEnv().BETTER_AUTH_URL };
+  }
+
+  it("use the public site URL the build was given", async () => {
+    expect(await buildWith("https://site.example")).toEqual({
+      sitemap: "https://site.example/sitemap.xml",
+      base: "https://site.example",
+    });
+  });
+
+  it("still build when no site URL is given", async () => {
+    expect((await buildWith("")).base).toBe("https://example.com");
   });
 });

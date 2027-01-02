@@ -33,7 +33,9 @@ const DEV_FALLBACKS: Record<string, string> = {
  */
 const BUILD_FALLBACKS: Record<string, string> = {
   DATABASE_URL: "https://example.invalid/db",
-  BETTER_AUTH_URL: "https://example.com",
+  // Not only a placeholder: force-static routes (sitemap, robots, changelog)
+  // keep this value forever, so it must be the real site when the build knows it.
+  BETTER_AUTH_URL: process.env.NEXT_PUBLIC_SITE_URL || "https://example.com",
   BETTER_AUTH_SECRET: "build_placeholder_secret_32chars_x",
   RESEND_API_KEY: "re_build_placeholder",
   RESEND_FROM: "build@example.com",
