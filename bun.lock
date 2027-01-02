@@ -30,7 +30,7 @@
     },
     "apps/web": {
       "name": "@pseolint/web",
-      "version": "0.8.1",
+      "version": "0.8.2",
       "dependencies": {
         "@ai-sdk/anthropic": "^2.0.0",
         "@ai-sdk/cohere": "^2.0.0",
@@ -97,7 +97,7 @@
     },
     "packages/action": {
       "name": "@pseolint/action",
-      "version": "0.8.0",
+      "version": "0.8.1",
       "dependencies": {
         "@actions/core": "^3.0.0",
         "@actions/github": "^9.1.0",
@@ -109,13 +109,13 @@
     },
     "packages/cli": {
       "name": "pseolint",
-      "version": "0.8.1",
+      "version": "0.9.0",
       "bin": {
         "pseolint": "dist/cli.js",
       },
       "dependencies": {
-        "@pseolint/core": "^0.8.1",
-        "@pseolint/mcp": "^0.7.5",
+        "@pseolint/core": "^0.9.0",
+        "@pseolint/mcp": "^0.7.6",
         "commander": "^14.0.3",
         "cosmiconfig": "^9.0.1",
         "jiti": "^2.6.0",
@@ -124,7 +124,7 @@
     },
     "packages/core": {
       "name": "@pseolint/core",
-      "version": "0.8.1",
+      "version": "0.9.0",
       "dependencies": {
         "ai": "^5.0.0",
         "cheerio": "^1.2.0",
@@ -159,13 +159,13 @@
     },
     "packages/mcp": {
       "name": "@pseolint/mcp",
-      "version": "0.7.5",
+      "version": "0.7.6",
       "bin": {
         "pseolint-mcp": "dist/bin.js",
       },
       "dependencies": {
         "@modelcontextprotocol/sdk": "^1.29.0",
-        "@pseolint/core": "^0.8.0",
+        "@pseolint/core": "^0.9.0",
         "zod": "^4.3.6",
       },
     },

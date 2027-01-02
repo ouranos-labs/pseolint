@@ -1,5 +1,25 @@
 # @pseolint/core
 
+## 0.9.0
+
+### Minor Changes
+
+- d74814a: `pseolint grow`: a growth plan learned from your own Search Console data.
+
+  - **`@pseolint/core/growth`.** Sitemap walk → crawl → join GSC pages → per-template show rate → shown-vs-ignored contrast (Mann-Whitney U, template-stratified, Benjamini-Hochberg FDR 10%) over internal inlinks, internal PageRank, content length, H2s, JSON-LD, sibling similarity, title length and URL depth → plan: internal link insertions (from shown pages to striking-distance/ignored pages, never re-suggesting existing links), CTR-outlier title rewrites, unblock (noindex/canonical/error sitemap URLs), sitemap additions, near-clone differentiation, template prune. `growSite()`, `analyze()`, `buildPlan()`, `parseGscPages()` (GSC Pages.csv or searchanalytics JSON), `submitIndexNow()`.
+  - **CLI.** `pseolint grow <url> --gsc Pages.csv [--out dir] [--json]` and `pseolint indexnow <url> --key <key> [--since days] [--dry-run]`.
+  - **Parser fix: titles in `<body>`.** `title` now follows `document.title` semantics: the first HTML `<title>` anywhere, never an SVG `<title>`. Next.js 15+ streaming metadata puts `<title>` in `<body>`, for Googlebot too, so every App Router site used to read as untitled. `titleSource` gains `"body"`.
+
+- 00705b7: Scoring honesty: score catalog-shaped spam that already fires, without chasing verbose farms.
+
+  The same crawl can return a **stricter** verdict when `spam/near-duplicate`, `spam/entity-swap`, or `spam/doorway-pattern` fire as clusters. Reputable catalog ceilings were the calibration gate. Verbose AI farms that do not trip those rules still need `--content-effort`. Thin / AEO / chrome stay demoted on catalogs.
+
+  - **Cluster instance count.** Collapsed cluster/group findings score as `clusterSize` / `group.size` pages, not one row. `spam/doorway-pattern` impact is now `{ base: 30, perInstance: 5, max: 80 }`. `CORE_RULESET_VERSION` is 20.
+  - **Unclear profile.** Near-dup / entity-swap / doorway keep native severity and confidence. `programmatic-directory` keeps those two as warning but drops the extra `medium` confidence mute.
+  - **Template headline on unclear.** Worst-template-wins runs when the site is `unclear`; `small-marketing` stays on the legacy path.
+  - **Authority veto.** `>= 80` no longer softens the verdict when integrity is D/F or a veto rule cluster has `>= 10` instances at warning+.
+  - **`--strict`.** Bypasses pSEO-only suppression **and** scoring-profile severity/confidence demotions.
+
 ## 0.8.0
 
 ### Minor Changes

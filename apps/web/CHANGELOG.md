@@ -1,5 +1,15 @@
 # @pseolint/web
 
+## 0.8.2
+
+### Patch Changes
+
+- Updated dependencies [d74814a]
+- Updated dependencies [00705b7]
+  - @pseolint/core@0.9.0
+  - pseolint@0.9.0
+  - @pseolint/mcp@0.7.6
+
 ## 0.8.1
 
 ### Patch Changes

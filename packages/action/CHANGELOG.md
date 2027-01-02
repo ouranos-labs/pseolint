@@ -1,5 +1,13 @@
 # @pseolint/action
 
+## 0.8.1
+
+### Patch Changes
+
+- Updated dependencies [d74814a]
+- Updated dependencies [00705b7]
+  - @pseolint/core@0.9.0
+
 ## 0.8.0
 
 ### Minor Changes
