@@ -111,9 +111,7 @@ export default async function Leaderboard() {
         eq(audits.isPublic, true),
         eq(audits.status, "completed"),
         // Identity only: which row REPRESENTS this host. Non-null and non-empty
-        // host mirrors isLeaderboardEligible() in @/lib/leaderboard, keeping
-        // this gate in lockstep with the report page's reportRobots() so a row
-        // can't be listed-but-noindexed.
+        // host mirrors isLeaderboardEligible() in @/lib/leaderboard.
         isNotNull(audits.host),
         sql`length(${audits.host}) > 0`,
       ),

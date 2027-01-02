@@ -2,6 +2,21 @@
 
 Changelog for `pseolint`, `@pseolint/core`, and `@pseolint/mcp`. All three packages version together.
 
+## Unreleased
+
+- Node.js 22 or later is required (`engines.node` >=22). Node 18 and 20 are end of life.
+- Render mode can send browser traffic through an egress proxy (`render.browserProxy` or `PSEOLINT_BROWSER_PROXY`).
+
+## 0.9.0: 2026-10-24 - Growth plan and scoring honesty
+
+Published as `pseolint` 0.9.0, `@pseolint/core` 0.9.0 and `@pseolint/mcp` 0.7.6, from commit `05824b6`.
+
+- **`pseolint grow`.** A growth plan learned from your own Search Console data, plus `pseolint indexnow`.
+- **Scoring honesty.** Clusters of near-duplicate, entity-swap and doorway findings score by cluster size, so the same crawl can return a stricter verdict.
+- **Parser fix.** A `<title>` in `<body>` (Next.js 15+ streaming metadata) is now read, so App Router sites no longer look untitled.
+
+Per-package details are in each package's `CHANGELOG.md`.
+
 ## 0.8.1: Config files that actually configure
 
 Five defects found while auditing a real Turborepo monorepo, where a `pseolint.config.json` had

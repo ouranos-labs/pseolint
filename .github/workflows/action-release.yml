@@ -20,8 +20,8 @@ jobs:
       - name: Build core
         run: cd packages/core && bun run build
       - name: Build action
-        run: cd packages/action && bun run build:ncc
-      - name: Deploy to action-v1 branch
+        run: cd packages/action && bun run build
+      - name: Move the action-v1 tag
         env:
           # Pass github context through an env var rather than interpolating
           # ${{ github.ref_name }} directly into the run script: ref names are
@@ -36,4 +36,4 @@ jobs:
           git reset
           git add action.yml dist/
           git commit -m "Release action $REF_NAME"
-          git push origin action-v1-tmp:action-v1 --force
+          git push origin action-v1-tmp:refs/tags/action-v1 --force

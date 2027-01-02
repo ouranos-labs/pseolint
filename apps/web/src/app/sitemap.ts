@@ -27,6 +27,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/abuse", changeFrequency: "yearly", priority: 0.4 },
     { path: "/privacy", changeFrequency: "yearly", priority: 0.3 },
     { path: "/terms", changeFrequency: "yearly", priority: 0.3 },
+    { path: "/privacy/extension", changeFrequency: "yearly", priority: 0.3 },
+    { path: "/extension", changeFrequency: "monthly", priority: 0.7 },
+    { path: "/changelog", changeFrequency: "weekly", priority: 0.5 },
   ];
 
   const indexes: Entry[] = [
@@ -52,6 +55,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     { path: "/tools/nextjs-programmatic-seo", changeFrequency: "monthly", priority: 0.9 },
     { path: "/tools/programmatic-seo-checklist", changeFrequency: "monthly", priority: 0.9 },
+    { path: "/tools/compare-pseo-tools", changeFrequency: "monthly", priority: 0.9 },
   ];
 
   // Rule explainers: primary topical-authority surface.
@@ -66,6 +70,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/rules/webflow-vs-wordpress-pseo", changeFrequency: "monthly", priority: 0.8 },
     { path: "/rules/programmatic-seo-ai-content", changeFrequency: "monthly", priority: 0.8 },
     { path: "/rules/internal-linking-silos", changeFrequency: "monthly", priority: 0.8 },
+    { path: "/rules/programmatic-seo-mistakes", changeFrequency: "monthly", priority: 0.8 },
   ];
 
   // Symptom diagnostic pages: bottom-funnel intent, evergreen.
@@ -82,6 +87,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/research/ai-overviews-seo-impact", changeFrequency: "yearly", priority: 0.9 },
     { path: "/research/programmatic-seo-case-study", changeFrequency: "yearly", priority: 0.9 },
     { path: "/research/datasets-for-programmatic-seo", changeFrequency: "yearly", priority: 0.9 },
+    { path: "/research/llms-txt-programmatic-seo", changeFrequency: "yearly", priority: 0.9 },
+    { path: "/research/programmatic-seo-vs-doorway-pages", changeFrequency: "yearly", priority: 0.9 },
+    { path: "/research/pseo-audit-benchmark-2026", changeFrequency: "yearly", priority: 0.9 },
   ];
 
   return [...evergreen, ...indexes, ...tools, ...rules, ...symptoms, ...research].map((r) => ({

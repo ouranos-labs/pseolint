@@ -15,13 +15,11 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: "*",
         allow: ["/"],
         disallow: [
-          // "/r/" is deliberately NOT blocked. Report privacy comes from the
-          // page itself: a private report 404s for anyone who is not the owner,
-          // and reportRobots() emits noindex for any public-but-ineligible one.
-          // Blocking the path here stopped Google fetching the eligible reports
-          // that declare themselves indexable, while adding nothing to privacy
-          // (robots.txt prevents crawling, not indexing). See
-          // tests/unit/report-indexability.test.ts.
+          // "/r/" is deliberately NOT blocked. robots.txt prevents crawling, not
+          // indexing: Google has to fetch a report to see its noindex, and a
+          // blocked one could still be listed URL-only from an external link.
+          // Privacy comes from the page: a private report 404s for anyone who
+          // is not the owner. See tests/unit/report-indexability.test.ts.
           "/a/",
           "/api/",
           "/dashboard/",

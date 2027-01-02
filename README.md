@@ -597,7 +597,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: '20' }
       - run: npm run build
-      - uses: ouranos-labs/pseolint@v0.8.0
+      - uses: ouranos-labs/pseolint/packages/action@action-v1
         with:
           source: ./out
           threshold: 40
@@ -605,11 +605,8 @@ jobs:
 
 Posts a score summary as a PR comment and fails the check if score exceeds the threshold.
 
-Pin to a release tag (`@v0.8.0`) or, if you prefer a moving ref that tracks the
-latest built bundle, `ouranos-labs/pseolint/packages/action@action-v1`. The tag
-form is the one listed on the GitHub Actions Marketplace: Marketplace only
-indexes an `action.yml` at the repository root, so `/packages/action@…` resolves
-the same action but is invisible to search there.
+`action-v1` is a moving tag that follows the latest released bundle. To pin an
+exact build, use a commit SHA in its place.
 
 | Input | Required | Default | |
 | --- | --- | --- | --- |
@@ -690,10 +687,10 @@ npx pseolint https://yoursite.com --format html    # Self-contained visual repor
 
 | Package | npm | Version | License |
 |---------|-----|---------|---------|
-| `packages/core` | [`@pseolint/core`](packages/core/README.md) | 0.7.5 | MIT |
-| `packages/cli` | [`pseolint`](packages/cli/README.md) | 0.7.3 | MIT |
-| `packages/mcp` | [`@pseolint/mcp`](packages/mcp/README.md) | 0.7.4 | MIT |
-| `packages/action` | GitHub Action (`ouranos-labs/pseolint@v0.8.0`, Marketplace) | - | MIT |
+| `packages/core` | [`@pseolint/core`](packages/core/README.md) | 0.9.0 | MIT |
+| `packages/cli` | [`pseolint`](packages/cli/README.md) | 0.9.0 | MIT |
+| `packages/mcp` | [`@pseolint/mcp`](packages/mcp/README.md) | 0.7.6 | MIT |
+| `packages/action` | GitHub Action (`ouranos-labs/pseolint/packages/action@action-v1`) | - | MIT |
 | `apps/web` | pseolint.dev | - | AGPL-3.0 |
 
 ## Development

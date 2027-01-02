@@ -1,33 +1,16 @@
 /**
- * Report privacy and indexability.
+ * Reports under /r/ stay out of search, and every signal says so.
  *
- * `robots.txt` used to carry `Disallow: /r/`, which added nothing to privacy and
- * broke the public tier. Privacy has always come from the page: a private report
- * 404s for anyone who is not the owner, and `reportRobots()` emits noindex for
- * any public-but-ineligible one. robots.txt only prevents *crawling*, so a
- * blocked report could still be indexed URL-only from an external link, while
- * Google could never fetch the eligible reports that declare themselves
- * indexable.
- *
- * These two invariants are what make dropping the disallow safe, so they are
- * asserted rather than assumed: only eligible reports may say `index`, and the
- * genuinely private areas stay blocked.
+ * Google reads robots directives from the page's meta tag and from the
+ * X-Robots-Tag header, and obeys the stricter one. The header said noindex while
+ * leaderboard reports declared `index, follow`, so they looked indexable and
+ * never were. robots.txt must leave /r/ crawlable, or Google cannot see either.
  */
 import { describe, it, expect } from "vitest";
+import { NextRequest } from "next/server";
 import robots from "@/app/robots";
-import {
-  reportRobots,
-  LEADERBOARD_RISK_MAX,
-  LEADERBOARD_MIN_PAGES,
-} from "@/lib/leaderboard";
-
-const eligible = {
-  isPublic: true,
-  status: "completed" as const,
-  host: "example.com",
-  pageCount: LEADERBOARD_MIN_PAGES,
-  risk: LEADERBOARD_RISK_MAX - 1,
-};
+import { proxy } from "@/proxy";
+import { REPORT_ROBOTS } from "@/lib/leaderboard";
 
 const disallow = (): string[] => {
   const rules = robots().rules;
@@ -37,7 +20,7 @@ const disallow = (): string[] => {
 };
 
 describe("robots.txt", () => {
-  it("does not block /r/, so eligible reports can be crawled", () => {
+  it("does not block /r/, so Google can read a report's noindex", () => {
     expect(disallow()).not.toContain("/r/");
   });
 
@@ -48,24 +31,13 @@ describe("robots.txt", () => {
   });
 });
 
-describe("reportRobots", () => {
-  it("indexes an eligible report", () => {
-    expect(reportRobots(eligible)).toEqual({ index: true, follow: true });
-  });
-
-  // Each case below is a report Google must not index. With /r/ crawlable,
-  // this meta directive is the only thing standing between them and the index.
-  it.each([
-    ["private", { isPublic: false }],
-    ["not completed", { status: "running" }],
-    ["over the risk ceiling", { risk: LEADERBOARD_RISK_MAX }],
-    ["under the page floor", { pageCount: LEADERBOARD_MIN_PAGES - 1 }],
-    ["missing a host", { host: null }],
-    ["risk unknown", { risk: null }],
-  ])("noindexes a report that is %s", (_label, override) => {
-    expect(reportRobots({ ...eligible, ...override })).toEqual({
-      index: false,
-      follow: false,
-    });
+describe("report pages", () => {
+  it("send the same directive in the header and in the page", () => {
+    const res = proxy(new NextRequest("http://localhost:3000/r/abc123"));
+    const fromPage = [
+      REPORT_ROBOTS.index ? "index" : "noindex",
+      REPORT_ROBOTS.follow ? "follow" : "nofollow",
+    ].join(", ");
+    expect(res.headers.get("X-Robots-Tag")).toBe(fromPage);
   });
 });

@@ -1,6 +1,6 @@
 {
   "name": "@pseolint/action",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "private": true,
   "type": "module",
   "main": "dist/index.js",
@@ -10,8 +10,7 @@
     "action.yml"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.json",
-    "build:ncc": "ncc build src/index.ts -o dist --source-map --license licenses.txt",
+    "build": "rm -rf dist && ncc build src/index.ts -o dist --license licenses.txt",
     "lint": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run --passWithNoTests",
     "typecheck": "tsc --noEmit -p tsconfig.json"

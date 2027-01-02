@@ -1,8 +1,8 @@
-export const id = 749;
-export const ids = [749,184];
+export const id = 475;
+export const ids = [475,856];
 export const modules = {
 
-/***/ 375:
+/***/ 84557:
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 
@@ -40,9 +40,9 @@ __export(auth_config_exports, {
   writeAuthConfig: () => writeAuthConfig
 });
 module.exports = __toCommonJS(auth_config_exports);
-var fs = __toESM(__webpack_require__(9896));
-var path = __toESM(__webpack_require__(6928));
-var import_token_util = __webpack_require__(7074);
+var fs = __toESM(__webpack_require__(79896));
+var path = __toESM(__webpack_require__(16928));
+var import_token_util = __webpack_require__(5836);
 function getAuthConfigPath() {
   const dataDir = (0, import_token_util.getVercelDataDir)();
   if (!dataDir) {
@@ -89,7 +89,7 @@ function isValidAccessToken(authConfig) {
 
 /***/ }),
 
-/***/ 6867:
+/***/ 9849:
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 
@@ -116,7 +116,7 @@ __export(oauth_exports, {
   refreshTokenRequest: () => refreshTokenRequest
 });
 module.exports = __toCommonJS(oauth_exports);
-var import_os = __webpack_require__(857);
+var import_os = __webpack_require__(70857);
 const VERCEL_ISSUER = "https://vercel.com";
 const VERCEL_CLI_CLIENT_ID = "cl_HYyOPBNtFMfHhaUn9L4QPfTZz6TP47bp";
 const userAgent = `@vercel/oidc node-${process.version} ${(0, import_os.platform)()} (${(0, import_os.arch)()}) ${(0, import_os.hostname)()}`;
@@ -181,7 +181,7 @@ async function processTokenResponse(response) {
 
 /***/ }),
 
-/***/ 2474:
+/***/ 41040:
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 
@@ -218,10 +218,10 @@ __export(token_io_exports, {
   getUserDataDir: () => getUserDataDir
 });
 module.exports = __toCommonJS(token_io_exports);
-var import_path = __toESM(__webpack_require__(6928));
-var import_fs = __toESM(__webpack_require__(9896));
-var import_os = __toESM(__webpack_require__(857));
-var import_token_error = __webpack_require__(1466);
+var import_path = __toESM(__webpack_require__(16928));
+var import_fs = __toESM(__webpack_require__(79896));
+var import_os = __toESM(__webpack_require__(70857));
+var import_token_error = __webpack_require__(73288);
 function findRootDir() {
   try {
     let dir = process.cwd();
@@ -263,7 +263,7 @@ function getUserDataDir() {
 
 /***/ }),
 
-/***/ 7074:
+/***/ 5836:
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 
@@ -307,12 +307,12 @@ __export(token_util_exports, {
   saveToken: () => saveToken
 });
 module.exports = __toCommonJS(token_util_exports);
-var path = __toESM(__webpack_require__(6928));
-var fs = __toESM(__webpack_require__(9896));
-var import_token_error = __webpack_require__(1466);
-var import_token_io = __webpack_require__(2474);
-var import_auth_config = __webpack_require__(375);
-var import_oauth = __webpack_require__(6867);
+var path = __toESM(__webpack_require__(16928));
+var fs = __toESM(__webpack_require__(79896));
+var import_token_error = __webpack_require__(73288);
+var import_token_io = __webpack_require__(41040);
+var import_auth_config = __webpack_require__(84557);
+var import_oauth = __webpack_require__(9849);
 function getVercelDataDir() {
   const vercelFolder = "com.vercel.cli";
   const dataDir = (0, import_token_io.getUserDataDir)();
@@ -458,7 +458,7 @@ function isExpired(token) {
 
 /***/ }),
 
-/***/ 3749:
+/***/ 87475:
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 
@@ -484,8 +484,8 @@ __export(token_exports, {
   refreshToken: () => refreshToken
 });
 module.exports = __toCommonJS(token_exports);
-var import_token_error = __webpack_require__(1466);
-var import_token_util = __webpack_require__(7074);
+var import_token_error = __webpack_require__(73288);
+var import_token_util = __webpack_require__(5836);
 async function refreshToken() {
   const { projectId, teamId } = (0, import_token_util.findProjectInfo)();
   let maybeToken = (0, import_token_util.loadToken)(projectId);

@@ -1,8 +1,8 @@
-export const id = 347;
-export const ids = [347];
+export const id = 942;
+export const ids = [942];
 export const modules = {
 
-/***/ 8347:
+/***/ 30942:
 /***/ ((module) => {
 
 function webpackEmptyContext(req) {
@@ -12,7 +12,7 @@ function webpackEmptyContext(req) {
 }
 webpackEmptyContext.keys = () => ([]);
 webpackEmptyContext.resolve = webpackEmptyContext;
-webpackEmptyContext.id = 8347;
+webpackEmptyContext.id = 30942;
 module.exports = webpackEmptyContext;
 
 /***/ })

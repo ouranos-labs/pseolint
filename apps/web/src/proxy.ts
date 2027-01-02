@@ -10,7 +10,7 @@ import type { NextRequest } from "next/server";
 const CSP_DEV_DYNAMIC_CODE = "'unsafe-" + "eval'";
 
 // Surfaces that must never appear in a search index:
-// - /r/[slug] publishes judgments about third parties (owner opt-in only via leaderboard)
+// - /r/[slug] publishes judgments about third parties (REPORT_ROBOTS says the same in the page)
 // - /a/[id]   ephemeral in-flight audit pages
 // - /api/*    JSON exports and internal endpoints
 // - /dashboard/* authenticated owner UI
