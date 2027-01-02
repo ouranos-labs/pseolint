@@ -1,9 +1,9 @@
 /**
- * Single source of truth for leaderboard eligibility and the search-indexability
- * of /r/[slug] report pages. Imported by run-audit (retention), the leaderboard
+ * Single source of truth for leaderboard eligibility and the robots directive of
+ * /r/[slug] report pages. Imported by run-audit (retention), the leaderboard
  * query (gating + ordering), and r/[slug] generateMetadata (robots directive).
  *
- * Eligibility = "may a clean, public audit be NAMED publicly and indexed?".
+ * Eligibility = "may a clean, public audit be NAMED publicly?".
  * Spec: docs/superpowers/specs/2026-06-04-leaderboard-clean-corpus-design.md §0–§3.
  */
 
@@ -28,7 +28,7 @@ export interface EligibilityInput {
   risk: number | null;
 }
 
-/** True when a completed audit is clean + public enough to be listed and indexed. */
+/** True when a completed audit is clean + public enough to be listed. */
 export function isLeaderboardEligible(a: EligibilityInput): boolean {
   return (
     a.isPublic &&
@@ -43,16 +43,11 @@ export function isLeaderboardEligible(a: EligibilityInput): boolean {
 }
 
 /**
- * Robots directive for a /r/[slug] page. Only leaderboard-eligible reports are
- * indexed; every private/failing/thin/expired report stays noindex,nofollow
- * (the historical default). expiresAt is intentionally NOT an input here:
- * eligible audits have their expiry extended to PERMANENT_EXPIRES_AT, and an
- * expired row never reaches this function (the page renders ExpiredState first).
+ * Robots directive for every /r/ page. Must say the same as the X-Robots-Tag
+ * header that proxy.ts sends for /r/: when the two disagree Google obeys the
+ * stricter one, and our own daily audit reports tech/meta-robots-conflict.
  */
-export function reportRobots(a: EligibilityInput): { index: boolean; follow: boolean } {
-  const ok = isLeaderboardEligible(a);
-  return { index: ok, follow: ok };
-}
+export const REPORT_ROBOTS = { index: false, follow: false } as const;
 
 /**
  * Median of a list of numbers. Returns null for an empty list. Used for the

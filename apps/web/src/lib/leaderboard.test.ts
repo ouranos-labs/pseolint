@@ -4,7 +4,6 @@ import {
   LEADERBOARD_MIN_PAGES,
   PERMANENT_EXPIRES_AT,
   isLeaderboardEligible,
-  reportRobots,
   median,
 } from "./leaderboard";
 
@@ -43,16 +42,6 @@ describe("isLeaderboardEligible", () => {
     expect(isLeaderboardEligible({ ...base, pageCount: LEADERBOARD_MIN_PAGES })).toBe(true);
     expect(isLeaderboardEligible({ ...base, pageCount: LEADERBOARD_MIN_PAGES - 1 })).toBe(false);
     expect(isLeaderboardEligible({ ...base, pageCount: null })).toBe(false);
-  });
-});
-
-describe("reportRobots", () => {
-  it("indexes + follows eligible reports", () => {
-    expect(reportRobots(base)).toEqual({ index: true, follow: true });
-  });
-  it("noindexes everything else", () => {
-    expect(reportRobots({ ...base, isPublic: false })).toEqual({ index: false, follow: false });
-    expect(reportRobots({ ...base, risk: 90 })).toEqual({ index: false, follow: false });
   });
 });
 

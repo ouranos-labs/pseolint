@@ -25,7 +25,7 @@ import { TileLegend } from "@/components/audit/tile-legend";
 import { TrackView } from "@/lib/analytics/track-view";
 import { gradeOf } from "@/lib/grade";
 import { ReportCtaStrip } from "@/components/report/cta-strip";
-import { reportRobots, isLeaderboardEligible } from "@/lib/leaderboard";
+import { REPORT_ROBOTS, isLeaderboardEligible } from "@/lib/leaderboard";
 import { BadgeEmbed } from "@/components/report/badge-embed";
 import { getClaim } from "@/lib/leaderboard-claims";
 import { ClaimCta } from "@/components/report/claim-cta";
@@ -67,13 +67,9 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const row = await findAudit(slug);
-  // Only leaderboard-eligible reports (clean + public + over the page floor)
-  // are indexable; they assert a NAMED site is clean, which is defensible.
-  // Every other report (private, failing, thin, not-ready) stays noindex.
   if (!row || !isReady(row)) {
-    return { title: "Audit not found · pseolint", robots: { index: false, follow: false } };
+    return { title: "Audit not found · pseolint", robots: REPORT_ROBOTS };
   }
-  const robots: Metadata["robots"] = reportRobots(row);
   const host = hostOf(row.sourceUrl);
   // Title and description are deliberately verdict-free: the score lives on
   // the page itself with hedging context. Card surfaces strip context, so we
@@ -85,7 +81,9 @@ export async function generateMetadata({
   return {
     title,
     description,
-    robots,
+    robots: REPORT_ROBOTS,
+    // Without its own canonical a report inherits the layout's, which is the homepage.
+    alternates: { canonical: absoluteUrl(`/r/${slug}`) },
     openGraph: { title, description, type: "article", images: [absoluteUrl("/opengraph-image")] },
     twitter: { card: "summary_large_image", title, description },
   };
