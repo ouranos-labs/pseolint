@@ -1,38 +1,73 @@
 name: Dogfood, audit pseolint.dev
 
-# We hold pseolint.dev to its own linter. This runs the published Action
-# against production on a daily schedule, after every merge that touches the
-# web app, and on demand. It fails if the SpamBrain Risk Score crosses the
-# threshold: so an SEO regression on our own site can't ship silently.
+# We hold pseolint.dev to its own linter. This audits production with the engine
+# on `main`: daily, after every successful web deploy, and on demand. It fails if
+# the SpamBrain Risk Score reaches the threshold, so an SEO regression on our own
+# site can't ship silently.
 #
-# fail-on-truncated is intentionally OFF here: production is serverless, so a
-# polite crawl trips pseolint's own backpressure watchdog on cold-start latency
-# (p95 spikes vs the warmup baseline) and truncates with a healthy verdict
-# (e.g. risk 28/100, well under 40). That's an origin-perf flake, not an SEO
-# regression: failing on it just produces a daily red that trains us to ignore
-# the dogfood. The risk threshold still gates what was crawled; the truncated
-# verdict is a documented lower bound, so a real regression still trips the 40.
+# The Action is built here instead of pulled from the `action-v1` tag. That tag
+# only moves on a release: from June 2026 to January 2027 this check kept scoring
+# the site with a rule (title length) the engine had already dropped.
 #
-# To gate a PR against its *preview* deploy instead of production, add a
-# `pull_request` trigger plus a step that resolves the Vercel preview URL
-# (wait for the deployment, read its URL) and pass that as `source` below.
+# fail-on-truncated is ON: green means the whole site was audited. With it off, a
+# crawl that gave up early passed. Every pass in October 2026 was one of those,
+# including one that saw 9 pages and scored 1, while full crawls scored 44.
+#
+# If this goes red, read the findings and fix the site. Don't raise the threshold.
 
 on:
   schedule:
     - cron: "0 7 * * *" # daily 07:00 UTC
-  push:
+  # Not `push`: that audited the old site while the new one was still building.
+  workflow_run:
+    workflows: ["Deploy web"]
+    types: [completed]
     branches: [main]
-    paths:
-      - "apps/web/**"
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   audit:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.3.14"
+      - name: Install dependencies
+        run: bun install
+      - name: Build the Action
+        run: |
+          (cd packages/core && bun run build)
+          (cd packages/action && bun run build)
+
+      # The deploy workflow ends when Coolify accepts the job, not when the new
+      # site is up. The sitemap is rendered at image build, so its lastmod tells
+      # us which build is live. A fully cached image keeps its old date, hence a
+      # warning rather than a failure when the wait runs out.
+      - name: Wait for the new deploy to go live
+        if: github.event_name == 'workflow_run'
+        env:
+          DEPLOY_STARTED: ${{ github.event.workflow_run.run_started_at }}
+        run: |
+          started="$(date -d "$DEPLOY_STARTED" +%s)"
+          for _ in $(seq 20); do
+            built="$(curl -fsS https://pseolint.dev/sitemap.xml | grep -oPm1 '(?<=<lastmod>)[^<]+' || true)"
+            if [ -n "$built" ] && [ "$(date -d "$built" +%s)" -ge "$started" ]; then
+              echo "Live build: $built"
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "::warning::No build newer than $DEPLOY_STARTED went live in 5 minutes (live: ${built:-unknown}). Auditing what is live."
+
       - name: Audit pseolint.dev with pseolint
-        uses: ouranos-labs/pseolint/packages/action@action-v1
+        uses: ./
         with:
           source: https://pseolint.dev/sitemap.xml
           threshold: 40
-          fail-on-truncated: "false"
+          fail-on-truncated: "true"
